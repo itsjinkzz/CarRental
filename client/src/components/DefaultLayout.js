@@ -1,15 +1,22 @@
 import React from "react";
-import { Menu, Dropdown, Button, Space } from "antd";
+import { Menu, Dropdown, Button } from "antd";
 import Logoo from "../images/logo.png";
 import { Link } from "react-router-dom";
 
 function DefaultLayout(props) {
   const user = JSON.parse(localStorage.getItem("user"));
 
+  // Safety check if user is null
+  if (!user) {
+    localStorage.clear();
+    window.location.href = "/login";
+    return null;
+  }
+
   const menu = (
     <Menu>
       <Menu.Item>
-      <Link to="/">Home</Link>
+        <Link to="/">Home</Link>
       </Menu.Item>
       <Menu.Item>
         <Link to="/userbookings">Bookings</Link>
@@ -64,15 +71,15 @@ function DefaultLayout(props) {
               </div>
             </Link>
             <div className="nav-links" style={{ display: 'flex'}}>
-            <Link to="/services" style={styles.navLink}>Our Services</Link>
-            <Link to="/contact" style={styles.navLink}>Contact Us</Link>
-            <Link to="/about" style={styles.navLink}>About Us</Link>
-          </div>
+              <Link to="/services" style={styles.navLink}>Our Services</Link>
+              <Link to="/contact" style={styles.navLink}>Contact Us</Link>
+              <Link to="/about" style={styles.navLink}>About Us</Link>
+            </div>
           </div>
 
           {/* User Dropdown */}
           <Dropdown overlay={menu} placement="bottomCenter">
-            <Button>{"Welcome " + user.username}</Button>
+            <Button>{"Welcome " + (user.username || "User")}</Button>
           </Dropdown>
         </div>
       </div>
@@ -83,7 +90,7 @@ function DefaultLayout(props) {
 
 const styles = {
   navLink: {
-    fontFamily: 'Arial, sans-serif', // generic font
+    fontFamily: 'Arial, sans-serif',
     marginLeft: '50px',
     fontSize: '1rem',
     color: 'cyan',

@@ -20,7 +20,6 @@ function EditCar() {
     } else {
       settotalcars(cars);
       setcar(cars.find((o) => o._id === carid));
-      console.log(car);
     }
   }, [cars]);
 
@@ -28,7 +27,6 @@ function EditCar() {
     values._id = car._id;
 
     dispatch(editCar(values));
-    console.log(values);
   }
   return (
     <DefaultLayout>

@@ -16,7 +16,6 @@ function Register() {
       values.phone.length < 13
     ) {
       dispatch(userRegister(values));
-      console.log(values);
     } else if (values.password.length > 24) {
       message.error("Password is very lengthy to remember");
     } else if (values.password.length < 8) {

@@ -38,7 +38,7 @@ function BookingCar() {
       setCar(cars.find((o) => o._id === id));
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-  }, [cars]);
+  }, [cars, dispatch, id]);
 
   useEffect(() => {
     if (car.rentPerHour) {

@@ -18,7 +18,7 @@ function AdminHome() {
 
   useEffect(() => {
     dispatch(getAllCars());
-  }, []);
+  }, [dispatch]);
 
   useEffect(() => {
     setTotalcars(cars);
@@ -96,9 +96,7 @@ function AdminHome() {
             );
           })}
         </Row>
-      ) : (
-        (window.href = "/")
-      )}
+      ) : null}
       <Footer />
     </DefaultLayout>
   );

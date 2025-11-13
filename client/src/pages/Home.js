@@ -26,67 +26,46 @@ function Home() {
     setTotalcars(cars);
   }, [cars]);
   function setFilter(values) {
-    if (values) {
-      if (values.length > 1) {
-        // var selectedFrom = moment(values[0], "MMM DD yyyy HH:mm");
-        // var selectedTo = moment(values[1], "MMM DD yyyy HH:mm");
-        setFrom(moment(values[0]).format("MMM DD yyyy HH"));
-        setTo(moment(values[1]).format("MMM DD yyyy HH"));
-        var selectedFrom = moment(new Date(values[0]._d)).format(
-          "MMM DD yyyy HH:mm"
-        );
-        var selectedTo = moment(new Date(values[1]._d)).format(
-          "MMM DD yyyy HH:mm"
-        );
-        var temp = [];
+    if (values && values.length > 1) {
+      setFrom(moment(values[0]).format("MMM DD yyyy HH"));
+      setTo(moment(values[1]).format("MMM DD yyyy HH"));
+      
+      const selectedFrom = moment(values[0]);
+      const selectedTo = moment(values[1]);
+      const temp = [];
 
-        for (var car of cars) {
-          if (car.bookedTimeSlots.length == 0) {
-            temp.push(car);
-          } else {
-            for (var booking of car.bookedTimeSlots) {
-              if (
-                moment(values[0]._d).isBetween(
-                  booking.from,
-                  booking.to,
-                  undefined,
-                  "[]"
-                ) ||
-                moment(values[1]._d).isBetween(
-                  booking.from,
-                  booking.to,
-                  undefined,
-                  "[]"
-                ) ||
-                moment(booking.from).isBetween(
-                  selectedFrom,
-                  selectedTo,
-                  undefined,
-                  "[]"
-                ) ||
-                moment(booking.to).isBetween(
-                  selectedFrom,
-                  selectedTo,
-                  undefined,
-                  "[]"
-                )
-              ) {
-                console.log("nomi");
-              } else {
-                temp.push(car);
-                // return;
-              }
+      for (const car of cars) {
+        let isAvailable = true;
+        
+        if (car.bookedTimeSlots && car.bookedTimeSlots.length > 0) {
+          for (const booking of car.bookedTimeSlots) {
+            const bookingFrom = moment(booking.from, "MMM DD yyyy HH");
+            const bookingTo = moment(booking.to, "MMM DD yyyy HH");
+
+            // Check if there's any overlap
+            const hasOverlap = (
+              selectedFrom.isBetween(bookingFrom, bookingTo, undefined, "[]") ||
+              selectedTo.isBetween(bookingFrom, bookingTo, undefined, "[]") ||
+              bookingFrom.isBetween(selectedFrom, selectedTo, undefined, "[]") ||
+              bookingTo.isBetween(selectedFrom, selectedTo, undefined, "[]")
+            );
+
+            if (hasOverlap) {
+              isAvailable = false;
+              break;
             }
           }
         }
-      } else {
-        var temp = cars;
+        
+        if (isAvailable) {
+          temp.push(car);
+        }
       }
+      
+      setTotalcars(temp);
     } else {
-      var temp = cars;
+      setTotalcars(cars);
     }
-    var temp = [...new Set(temp)];
-    setTotalcars(temp);
   }
   return (
     <DefaultLayout>

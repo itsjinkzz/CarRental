@@ -10,7 +10,7 @@ const responses = {
   badWords: ["kill", "dead", "destroy", "damage"],
   bookingInfo: ["how to book", "how to rent", "how do I book", "book a car"],
   contactInfo: ["address", "location", "phone", "number"],
-  payment: ["how to pay", "payment method", "stripe"],
+  payment: ["how to pay", "payment method", "razorpay", "payment"],
   free: ["free", "no cost", "charge"],
   humor: ["hacker", "joke", "haha", "hehe"],
   farewell: ["bye", "goodbye"],
@@ -26,7 +26,6 @@ const Chatwidget = () => {
   }, [user.username]);
 
   const handleNewUserMessage = (newMessage) => {
-    console.log(`New message incoming! ${newMessage}`);
     const messageLower = newMessage.toLowerCase();
 
     const getResponse = (category) => {
@@ -44,7 +43,7 @@ const Chatwidget = () => {
         case "contactInfo":
           return `You can reach us at 6429, NITTE Meenakshi College Rd, BSF Campus, Yelahanka, Bengaluru. Or contact the owner via +91234568901.`;
         case "payment":
-          return `We accept payments via Stripe only.`;
+          return `We accept payments via Razorpay.`;
         case "free":
           return `I don't understand "free".`;
         case "humor":
